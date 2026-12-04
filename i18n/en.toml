@@ -69,3 +69,15 @@ other = "Related posts"
 
 [social_profiles]
 other = "Social"
+
+[image_zoom_hint]
+other = "Enlarge image"
+
+[image_zoom_label]
+other = "Enlarged image"
+
+[image_zoom_actual_size]
+other = "Actual size"
+
+[image_zoom_close]
+other = "Close"

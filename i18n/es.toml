@@ -69,3 +69,15 @@ other = "Posts relacionados"
 
 [social_profiles]
 other = "Redes"
+
+[image_zoom_hint]
+other = "Ampliar imagen"
+
+[image_zoom_label]
+other = "Imagen ampliada"
+
+[image_zoom_actual_size]
+other = "Tamaño real"
+
+[image_zoom_close]
+other = "Cerrar"

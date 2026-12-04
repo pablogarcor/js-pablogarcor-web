@@ -602,6 +602,130 @@ article.container li + li {
     --img-max-width: 28rem;
 }
 
+/* Enlarged view (static/js/image-zoom.js). The script gives the images
+   role="button"; without JavaScript these rules do not apply. */
+.post-content img[role="button"] {
+    cursor: zoom-in;
+}
+
+.post-content img[role="button"]:focus-visible {
+    outline: 3px solid var(--page-link-color);
+    outline-offset: 3px;
+}
+
+.image-zoom-open {
+    overflow: hidden;
+}
+
+.image-zoom-open body {
+    padding-right: var(--image-zoom-scrollbar, 0);
+}
+
+.image-zoom {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    color: var(--page-text-color);
+    background: color-mix(in srgb, var(--page-background-color) 94%, transparent);
+    border: 0;
+}
+
+.image-zoom::backdrop {
+    background: transparent;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.image-zoom__stage {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    padding: 4.25rem 1.5rem 1.5rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    /* Pinch zoom would leave the page zoomed after closing; "Actual size"
+       and scrolling replace it. */
+    touch-action: pan-x pan-y;
+}
+
+.image-zoom__image {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+    margin: auto;
+    border: 1px solid var(--page-border-color);
+    border-radius: var(--radius-md);
+    background: var(--page-surface-muted-color);
+    box-shadow: 0 1rem 2.5rem rgba(21, 28, 38, 0.16);
+}
+
+.image-zoom__image--can-grow {
+    cursor: zoom-in;
+}
+
+.image-zoom--actual .image-zoom__image {
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    cursor: zoom-out;
+}
+
+.image-zoom__toolbar {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    display: flex;
+    gap: 0.65rem;
+}
+
+.image-zoom__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    color: var(--page-text-color);
+    cursor: pointer;
+    background: var(--page-surface-strong-color);
+    border: 1px solid var(--page-border-color);
+    border-radius: 999px;
+    box-shadow: 0 0.5rem 1.25rem rgba(21, 28, 38, 0.12);
+}
+
+.image-zoom__button[hidden] {
+    display: none;
+}
+
+.image-zoom__button:hover {
+    color: var(--page-link-color);
+}
+
+.image-zoom__button[aria-pressed="true"] {
+    color: var(--page-link-color);
+    border-color: var(--page-link-color);
+}
+
+.image-zoom__button svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.image-zoom__stage:focus-visible {
+    outline: 3px solid var(--page-link-color);
+    outline-offset: -3px;
+}
+
 .post-content blockquote {
     margin: 2rem 0;
     padding: 1rem 1.25rem;
@@ -883,6 +1007,15 @@ pre::-webkit-scrollbar-thumb {
 
     .post-content img {
         margin: 1.75rem auto;
+    }
+
+    .image-zoom__stage {
+        padding: 4rem 0.75rem 0.75rem;
+    }
+
+    .image-zoom__toolbar {
+        top: 0.65rem;
+        right: 0.65rem;
     }
 
     .post-footer {
