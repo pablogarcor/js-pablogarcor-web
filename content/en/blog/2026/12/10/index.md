@@ -1,6 +1,6 @@
 ---
 title: "Rules My Agents Cannot Edit"
-date: 2026-12-08
+date: 2026-12-10
 slug: "rules-ai-agents-cannot-edit"
 translationKey: "rules-ai-agents-cannot-edit"
 author: "Pablo García Ortega"
