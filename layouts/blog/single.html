@@ -85,5 +85,31 @@
             {{ partial "related-posts.html" . }}
         </main>
         {{ partial "footer.html" . }}
+        {{- /* Enlarged view of the post images (static/js/image-zoom.js). Only
+             on posts with images. Without JavaScript the dialog never opens and
+             the images stay as they are. */}}
+        {{- if strings.Contains .Content "<img" }}
+        <dialog class="image-zoom" aria-label="{{ i18n "image_zoom_label" }}" data-label="{{ i18n "image_zoom_label" }}">
+            <div class="image-zoom__stage"></div>
+            <div class="image-zoom__toolbar">
+                <button type="button" class="image-zoom__button image-zoom__size" aria-pressed="false" aria-label="{{ i18n "image_zoom_actual_size" }}" title="{{ i18n "image_zoom_actual_size" }}" hidden>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m20 20-3.5-3.5"/>
+                        <path d="M11 8v6"/>
+                        <path d="M8 11h6"/>
+                    </svg>
+                </button>
+                <button type="button" class="image-zoom__button image-zoom__close" aria-label="{{ i18n "image_zoom_close" }}" title="{{ i18n "image_zoom_close" }}" autofocus>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                        <path d="M18 6 6 18"/>
+                        <path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </dialog>
+        <span id="image-zoom-hint" hidden>{{ i18n "image_zoom_hint" }}</span>
+        <script src="/js/image-zoom.js" defer></script>
+        {{- end }}
     </body>
 </html>
