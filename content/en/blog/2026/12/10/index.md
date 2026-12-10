@@ -14,7 +14,7 @@ Most of the time that is enough. But an agent also reads web pages, issues and f
 
 This is the fourth post of the series about my AI agent system, after [why I built it](/delegating-to-ai-agents-without-watching/), [where it lives](/isolated-vm-for-ai-coding-agents/) and [the life of a task](/notebook-kanban-life-of-an-ai-agent-task/). It is about the rules, who can change them and how I made sure the agents cannot.
 
-![Diagram of four layers around the rules of my AI agents. First, the written rule in AGENTS.md, which covers an agent that follows it but misses a mistake or hidden instructions. Second, the immutable flag set with chattr, where the kernel refuses to change, delete or rename the rules files even for their owner, but new instruction files and the Codeman hooks are not covered. Third, my weekly check, which finds missing flags, new instruction files, changed hooks and a broken autocommit, but only once a week. Fourth, the git history, which shows every change and lets me go back, except for files outside git](rule-protection-layers.webp)
+![Diagram of four layers around the rules of my AI agents, each with what it covers and what it misses: the written rule in AGENTS.md, which needs the agent to obey; the immutable flag, where the kernel refuses changes even from the owner; my weekly check for new instruction files and changed hooks; and the git history, to see every change and go back](rule-protection-layers.webp)
 
 ## One File for Three Agents
 
@@ -39,20 +39,17 @@ These are the rules that carry most of the weight:
 
 And the things an agent cannot touch: secrets, credentials, `~/.ssh`, `~/.config` and anything outside `/srv/repos`.
 
-The two sections I care most about, translated:
+The one I care most about, translated:
 
 ```markdown
 ## If something is not clear
 - Do not assume. Write the question in the task, add the label "pregunta"
   and move it to "Revisión".
-
-## If you cannot finish
-- Never leave a task in "En curso" when you stop, whatever the reason
-  (block, error, missing permissions or tools, usage limit).
-- Write in the task how far you got, what is missing and what you need.
-- Add the label "bloqueada" (or "pregunta" if you need an answer)
-  and move it to "Revisión".
 ```
+
+In the kanban, a task waiting for my answer looks like this one. It is the task of this post, waiting for a screenshot:
+
+![A card in the Review column of the Backlog.md kanban, in Spanish: the task for the fourth post of this series, with all ten acceptance criteria checked and the labels proyecto:blog and pregunta](kanban-review-question.webp)
 
 ## Decisions Only I Write
 
@@ -61,6 +58,10 @@ Rules are for every project. Each project also has its own norms: in this blog, 
 ```text
 - YYYY-MM-DD · <decision> (TASK-N)
 ```
+
+This is the section of this blog's card, in Spanish:
+
+![The Decisions section of the blog's project card in SilverBullet, in Spanish: dated lines such as posts are written in Markdown, published URLs never change and agents never use Docker](blog-project-decisions.webp)
 
 A decision gets there in one of three ways. The norms I already applied when I added the project. An answer of mine in a task, when it is a norm for the whole project and not only for that task. Or a line in my inbox tagged `#decision`, moved when the inbox is emptied.
 
@@ -77,7 +78,7 @@ An agent does the copying, but **only I decide**. If an agent could add its own 
   in your result, under "Proposed decisions".
 ```
 
-![Diagram of where a project decision comes from. Three ways in, all mine: the project setup, my answer in a task when it is a norm for the whole project, and an inbox line tagged decision. The agent compares the new decision with the others on the project card and with AGENTS.md. With no clash, it is written in the Decisions section with its date and origin. If it clashes, the agent writes nothing, adds the label question and gives the task back to me. If the agent thinks something is missing, it proposes it in its result, and it is written only after I say yes](decisions-flow.webp)
+![Diagram of where a project decision comes from: the project setup, my answer in a task or an inbox line tagged decision. The agent compares it with the other decisions and with AGENTS.md. With no clash, it goes to the Decisions section; if it clashes, the agent writes nothing and asks me with the label question; if it thinks one is missing, it only proposes it and waits for my yes](decisions-flow.webp)
 
 The check against `AGENTS.md` is there because I got it wrong myself. When an agent wrote the `AGENTS.md` of this blog's repository, I answered one of its questions with *"install Hugo in `~/.local/bin`"*. That is outside `/srv/repos`, so my answer broke my own rules. When the next Hugo task came, the agent saw the conflict, wrote it in its plan as a risk, and stopped to ask before installing anything. I changed my mind: tools go in `/srv/repos/.tools/<tool>-<version>/`, and that is a decision now.
 
