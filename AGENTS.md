@@ -110,6 +110,31 @@ run one.
 5. Posts are reviewed and published by Pablo. Agents may draft them, but must not
    commit test posts.
 
+## Keep a post out of search engines
+
+A post that should stay published but not be indexed (e.g. an expired
+personal post) takes two keys in its front matter:
+
+```yaml
+noindex: true      # adds <meta name="robots" content="noindex"> to the post
+sitemap:
+  disable: true    # removes the post from the sitemap
+```
+
+- `layouts/_partials/head.html` reads `noindex`. The 404 pages always carry
+  `noindex`; every other page is indexable unless it sets this key.
+- Both keys go together: if a page sets `noindex: true` without
+  `sitemap.disable`, the build fails with an `ERROR`.
+- The post still builds, keeps its URL and stays in the archive, the home page
+  list, related posts and RSS.
+- Changing the front matter is a commit to the post, so its "Updated" date
+  moves to that commit (the date comes from git).
+- To check: build, then
+  `grep -rl 'name=robots' public --include=*.html` lists only the 404 pages and
+  the noindex posts, and `grep -c '<slug>' public/en/sitemap.xml` (or
+  `public/es/sitemap.xml`) is 0.
+- Posts that use it: `content/en/blog/2024/01/my-2024-goals.md`.
+
 ## Link previews and structured data
 
 - `layouts/_partials/head.html` adds to every page `og:image` (with type,
