@@ -12,9 +12,17 @@
 {{- end }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
-{{- if $is404 }}
+{{- /* Posts can opt out of search engines with `noindex: true` in their front
+  matter. They must also set `sitemap: {disable: true}`, so the sitemap does
+  not list a URL that asks not to be indexed; the build fails otherwise. */ -}}
+{{- $noindex := or $is404 ($page.Params.noindex | default false) -}}
+{{- if and ($page.Params.noindex | default false) (not $page.Sitemap.Disable) }}
+{{- errorf "%s: noindex: true also needs sitemap: {disable: true} in the front matter" $page.File.Path }}
+{{- end }}
+{{- if $noindex }}
 <meta name="robots" content="noindex">
-{{- else }}
+{{- end }}
+{{- if not $is404 }}
 <link rel="canonical" href="{{ $page.Permalink }}">
 {{- end }}
 {{- if and $page.IsTranslated (not $is404) }}
