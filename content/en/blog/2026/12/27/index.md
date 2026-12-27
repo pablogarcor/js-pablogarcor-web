@@ -80,16 +80,6 @@ And with one side up, the key cannot go all the way down:
 
 ![Diagram comparing a normal key, where both sides go down and press the rubber dome, with my I key, where the left side stays up and some presses are lost](stuck-scissor-key-diagram.webp)
 
-## The Broken Pin That Was Not Broken
-
-For a moment I thought it was worse. In my first photo of the gap, the left pin seemed to be missing:
-
-![Close-up of the scissor with a red circle on the lower left corner, where the pin seems to be missing, and a green circle on the right corner, where the pin is visible](thinkpad-scissor-misleading-photo.webp#narrow)
-
-It was only the photo. I took another one from directly above, with better light, and both pins were there.
-
-So before ordering a new keyboard, take a second photo.
-
 ## Freeing the Scissor
 
 This is the part that fixed it:
