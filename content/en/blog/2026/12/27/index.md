@@ -22,11 +22,7 @@ In the end I fixed it without opening the laptop and without buying any part. My
 
 ## Before Touching Anything
 
-There are two things to check before going near a key with a tool.
-
-The first one is the battery. If the laptop wobbles on a flat table, the bottom cover is bulging or the touchpad is raised, the battery may be swollen. In that case turn it off, do not charge it and **do not press or poke anything**. The key is not your problem anymore.
-
-The second one is the warranty. You can check it on the [Lenovo website](https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/thinkpad-t-series-laptops/thinkpad-t14-gen-5-type-21ml-21mm/warranty) with the serial number from the label on the bottom. According to Lenovo, the warranty [goes with the machine, not with the owner](https://support.lenovo.com/ag/en/solutions/ht117676), so a second-hand laptop can still have it. If yours does, asking for the repair is the sensible option, because a pin that you break yourself may not be covered.
+Before going near a key with a tool, check the battery. If the laptop wobbles on a flat table, the bottom cover is bulging or the touchpad is raised, the battery may be swollen. In that case turn it off, do not charge it and **do not press or poke anything**. The key is not your problem anymore.
 
 > Turn the laptop off completely, not just suspended, and unplug the charger. The plastic pins under the key are small and fragile, so if something needs force, stop.
 
@@ -109,7 +105,7 @@ And... the left side went all the way down again.
 
 I cannot say exactly what the cause was, because I never saw any dirt. Most likely there was something tiny under the scissor, or it was not seated well.
 
-If yours is still stuck after this, stop there. Do not take the scissor apart or try to straighten the metal hooks. At that point it is the warranty or a new keyboard.
+If yours is still stuck after this, stop there. Do not take the scissor apart or try to straighten the metal hooks. At that point it is a new keyboard.
 
 ## Putting the Key Back
 
@@ -127,9 +123,7 @@ Mine worked again.
 
 ## If It Fails Again
 
-With warranty, I would ask Lenovo for a new keyboard. If the laptop was sold in another country, first confirm that the coverage is valid in yours and which keyboard layout they would send.
-
-Without warranty, the whole keyboard can be replaced. Lenovo explains it in its [guide for the T14 Gen 5](https://download.lenovo.com/manual/thinkpad_t14g5_t16g3_p14sg5/ug/html_en/en/Remove_the_keyboard_(task).html), and it starts by loosening the screws that hold it.
+The whole keyboard can be replaced. Lenovo explains it in its [guide for the T14 Gen 5](https://download.lenovo.com/manual/thinkpad_t14g5_t16g3_p14sg5/ug/html_en/en/Remove_the_keyboard_(task).html), and it starts by loosening the screws that hold it.
 
 ## Conclusion
 
