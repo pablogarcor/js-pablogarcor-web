@@ -1,0 +1,100 @@
+al Albania
+dz Algeria
+ad Andorra
+ar Argentina
+am Armenia
+au Australia
+at Austria
+bs Bahamas
+bd Bangladesh
+by Belarus
+be Belgium
+bo Bolivia
+ba Bosnia and Herzegovina
+br Brazil
+bg Bulgaria
+kh Cambodia
+ca Canada
+cl Chile
+cn China
+co Colombia
+cr Costa Rica
+hr Croatia
+cy Cyprus
+cz Czechia
+dk Denmark
+do Dominican Republic
+ec Ecuador
+eg Egypt
+ee Estonia
+fi Finland
+fr France
+ge Georgia
+de Germany
+gr Greece
+gl Greenland
+gt Guatemala
+hk Hong Kong
+hu Hungary
+is Iceland
+in India
+id Indonesia
+ir Iran
+ie Ireland
+im Isle of Man
+il Israel
+it Italy
+jp Japan
+kz Kazakhstan
+ke Kenya
+la Laos
+lv Latvia
+li Liechtenstein
+lt Lithuania
+lu Luxembourg
+mo Macao
+my Malaysia
+mt Malta
+mx Mexico
+md Moldova
+mc Monaco
+mn Mongolia
+me Montenegro
+ma Morocco
+mm Myanmar
+np Nepal
+nl Netherlands
+nz New Zealand
+ng Nigeria
+mk North Macedonia
+no Norway
+pk Pakistan
+pa Panama
+pe Peru
+ph Philippines
+pl Poland
+pt Portugal
+qa Qatar
+ro Romania
+ru Russia
+sa Saudi Arabia
+rs Serbia
+sg Singapore
+sk Slovakia
+si Slovenia
+za South Africa
+kr South Korea
+es Spain
+lk Sri Lanka
+se Sweden
+ch Switzerland
+tw Taiwan
+th Thailand
+tr Turkey
+ua Ukraine
+ae United Arab Emirates
+gb United Kingdom
+us United States
+uy Uruguay
+ve Venezuela
+vn Vietnam
